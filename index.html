@@ -1,11 +1,266 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <title>Trang web của tôi</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tên Bạn — Videographer & Editor</title>
+<meta name="description" content="Portfolio của Tên Bạn, videographer và editor. Quay, dựng, color grade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14181f; --panel:#1c222c; --line:#2c3441; --text:#e8ebef; --muted:#9aa4b2;
+  --c-wedding:#e8b04a; --c-brand:#3fb6a8; --c-music:#9a86d6;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--c-brand);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:rgba(20,24,31,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font:800 1.1rem var(--display);text-decoration:none}
+nav a{margin-left:24px;color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:88px 0 40px}
+.hero h1{font:800 clamp(2.8rem,9vw,7rem)/.98 var(--display);letter-spacing:-.03em;max-width:12ch}
+.hero p{max-width:46ch;color:var(--muted);margin-top:24px;font-size:1.15rem}
+.timeline{margin-top:64px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:0 0 16px;position:relative;overflow:hidden;cursor:col-resize}
+.ruler{height:34px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 48px);background-size:48px 100%;background-position:0 bottom;background-repeat:repeat-x;position:relative}
+.ruler::after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:repeating-linear-gradient(90deg,var(--muted) 0 1px,transparent 1px 12px);opacity:.5}
+.tc{position:absolute;top:6px;left:12px;font:500 .85rem var(--display);font-variant-numeric:tabular-nums;color:var(--muted)}
+.track{display:flex;gap:4px;margin:10px 12px 0;height:34px}
+.clip{border-radius:3px;font-size:.78rem;padding:7px 10px;color:#14181f;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w{background:var(--c-wedding)} .b{background:var(--c-brand)} .m{background:var(--c-music)}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:12px;pointer-events:none;animation:sweep 2.4s cubic-bezier(.6,0,.2,1) forwards}
+.playhead::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:10px solid #fff;border-bottom:0}
+@keyframes sweep{from{left:12px}to{left:var(--end,60%)}}
+
+/* sections */
+section{padding:80px 0}
+h2{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;margin-bottom:12px}
+.sub{color:var(--muted);max-width:52ch;margin-bottom:32px}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{background:none;border:1px solid var(--line);color:var(--text);padding:8px 16px;border-radius:99px;font:500 .95rem var(--body);cursor:pointer;display:flex;align-items:center;gap:8px}
+.filters button i{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.filters button[data-f=wedding] i{background:var(--c-wedding)}
+.filters button[data-f=brand] i{background:var(--c-brand)}
+.filters button[data-f=music] i{background:var(--c-music)}
+.filters button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit;padding:0}
+.thumb{aspect-ratio:16/9;border-radius:4px;position:relative;overflow:hidden;border-bottom:4px solid var(--cc);background:linear-gradient(135deg,var(--g1),var(--g2))}
+.thumb::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.92);clip-path:none;opacity:0;transition:opacity .2s}
+.thumb::before{content:"";position:absolute;left:50%;top:50%;margin:-10px 0 0 -6px;border-left:18px solid #14181f;border-top:10px solid transparent;border-bottom:10px solid transparent;z-index:1;opacity:0;transition:opacity .2s}
+.card:hover .thumb::after,.card:hover .thumb::before,.card:focus-visible .thumb::after,.card:focus-visible .thumb::before{opacity:1}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{font:500 1.15rem var(--display);margin-top:12px}
+.card p{color:var(--muted);font-size:.92rem}
+.card[hidden]{display:none}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+.about p+p{margin-top:16px}
+.kit{list-style:none;padding:0;border-top:1px solid var(--line)}
+.kit li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.kit span{color:var(--muted)}
+
+/* contact */
+.contact{border-top:1px solid var(--line)}
+.contact a.big{font:800 clamp(1.6rem,5vw,3.4rem)/1.1 var(--display);letter-spacing:-.02em;text-decoration:none;border-bottom:3px solid var(--c-brand)}
+.links{margin-top:28px;display:flex;gap:24px;flex-wrap:wrap}
+.links a{color:var(--muted)}
+.links a:hover{color:var(--text)}
+footer{padding:32px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+/* modal */
+dialog{border:0;background:#000;padding:0;width:min(960px,94vw);border-radius:6px;color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+dialog .empty{aspect-ratio:16/9;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+dialog form{position:absolute;top:8px;right:8px}
+dialog form button{background:rgba(0,0,0,.7);color:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;font:inherit}
+
+@media(max-width:760px){
+  .about{grid-template-columns:1fr;gap:32px}
+  nav a{margin-left:16px}
+  .hero{padding-top:56px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .playhead{animation:none;left:var(--end,60%)}
+}
+</style>
 </head>
 <body>
-  <h1>Xin chào!</h1>
-  <p>Đây là trang web đầu tiên của t trên GitHub Pages.</p>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Tên Bạn</a>
+    <nav>
+      <a href="#work">Dự án</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>Quay và dựng những khoảnh khắc đáng xem lại.</h1>
+    <p>Mình là videographer và editor tại Hà Nội. Mình nhận quay, dựng và color grade cho đám cưới, thương hiệu và MV.</p>
+
+    <div class="timeline" id="tl" aria-hidden="true">
+      <div class="ruler"><span class="tc" id="tc">00:00:00:00</span></div>
+      <div class="track">
+        <div class="clip w" style="flex:3">Đám cưới</div>
+        <div class="clip b" style="flex:2">Quảng cáo</div>
+        <div class="clip m" style="flex:3">Music video</div>
+        <div class="clip b" style="flex:1.5">Brand film</div>
+      </div>
+      <div class="track" style="margin-top:6px">
+        <div class="clip m" style="flex:1.5">Teaser</div>
+        <div class="clip w" style="flex:2">Highlight</div>
+        <div class="clip b" style="flex:3">Sản phẩm</div>
+        <div class="clip w" style="flex:2.5">Phóng sự cưới</div>
+      </div>
+      <div class="playhead" id="ph"></div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Dự án</h2>
+      <p class="sub">Bấm vào từng video để xem. Màu của mỗi clip cho biết thể loại.</p>
+
+      <div class="filters" role="group" aria-label="Lọc theo thể loại">
+        <button data-f="all" aria-pressed="true"><i></i>Tất cả</button>
+        <button data-f="wedding" aria-pressed="false"><i></i>Đám cưới</button>
+        <button data-f="brand" aria-pressed="false"><i></i>Thương hiệu</button>
+        <button data-f="music" aria-pressed="false"><i></i>Music video</button>
+      </div>
+
+      <!-- SỬA Ở ĐÂY: data-yt = ID video YouTube (phần sau "v=" trong link).
+           Muốn dùng ảnh bìa thật: thay thẻ <div class="thumb"> bằng
+           <div class="thumb"><img src="anh.jpg" alt="Tên dự án"></div> -->
+      <div class="grid" id="grid">
+        <button class="card" data-cat="wedding" data-yt="">
+          <div class="thumb" style="--cc:var(--c-wedding);--g1:#5a3d2b;--g2:#c98f5a"></div>
+          <h3>Minh &amp; Lan — Wedding film</h3><p>Đám cưới · 2026</p>
+        </button>
+        <button class="card" data-cat="brand" data-yt="">
+          <div class="thumb" style="--cc:var(--c-brand);--g1:#123d44;--g2:#3fb6a8"></div>
+          <h3>Cà phê Sớm — TVC 30s</h3><p>Thương hiệu · 2026</p>
+        </button>
+        <button class="card" data-cat="music" data-yt="">
+          <div class="thumb" style="--cc:var(--c-music);--g1:#2b2350;--g2:#9a86d6"></div>
+          <h3>Đêm Không Tên — MV</h3><p>Music video · 2025</p>
+        </button>
+        <button class="card" data-cat="wedding" data-yt="">
+          <div class="thumb" style="--cc:var(--c-wedding);--g1:#3b4a3a;--g2:#d4b86a"></div>
+          <h3>Hải &amp; Thu — Highlight</h3><p>Đám cưới · 2025</p>
+        </button>
+        <button class="card" data-cat="brand" data-yt="">
+          <div class="thumb" style="--cc:var(--c-brand);--g1:#1d2b3a;--g2:#5fa3c9"></div>
+          <h3>Studio Gốm — Brand film</h3><p>Thương hiệu · 2025</p>
+        </button>
+        <button class="card" data-cat="music" data-yt="">
+          <div class="thumb" style="--cc:var(--c-music);--g1:#4a1f3a;--g2:#d6869a"></div>
+          <h3>Mưa Tháng Sáu — Live session</h3><p>Music video · 2025</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="border-top:1px solid var(--line)">
+    <div class="wrap about">
+      <div>
+        <h2>Giới thiệu</h2>
+        <p>Mình làm video được hơn 5 năm. Mình thích những cảnh quay có cảm xúc thật và một nhịp dựng không thừa một khung hình nào.</p>
+        <p>Mình tự quay, tự dựng, tự chỉnh màu và mix âm thanh, nên bạn chỉ cần làm việc với một người từ lúc lên ý tưởng đến lúc giao file.</p>
+      </div>
+      <ul class="kit">
+        <li>Quay<span>Sony A7S III, Gimbal, Drone</span></li>
+        <li>Dựng<span>Premiere Pro, DaVinci Resolve</span></li>
+        <li>Hiệu ứng<span>After Effects</span></li>
+        <li>Color grade<span>DaVinci Resolve</span></li>
+        <li>Thời gian giao<span>5–10 ngày làm việc</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Làm việc cùng nhau</h2>
+      <p class="sub">Gửi mình ngày quay, loại video và ngân sách dự kiến. Mình trả lời trong 24 giờ.</p>
+      <a class="big" href="mailto:email@cuaban.com">email@cuaban.com</a>
+      <div class="links">
+        <a href="https://youtube.com/@kenhcuaban" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://instagram.com/tenban" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://facebook.com/tenban" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://vimeo.com/tenban" target="_blank" rel="noopener">Vimeo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Tên Bạn. Hà Nội, Việt Nam.</div></footer>
+
+<dialog id="dlg" aria-label="Xem video">
+  <form method="dialog"><button>Đóng</button></form>
+  <div id="stage"></div>
+</dialog>
+
+<script>
+// Timecode theo chuột trên timeline
+const tl=document.getElementById('tl'),ph=document.getElementById('ph'),tc=document.getElementById('tc');
+const FPS=24,TOTAL=90*FPS;
+const fmt=f=>{const p=n=>String(n).padStart(2,'0');return p(Math.floor(f/(FPS*3600)))+':'+p(Math.floor(f/(FPS*60))%60)+':'+p(Math.floor(f/FPS)%60)+':'+p(f%FPS)};
+function setAt(x){
+  const r=tl.getBoundingClientRect(),pos=Math.max(12,Math.min(r.width-12,x-r.left));
+  ph.style.animation='none';ph.style.left=pos+'px';
+  tc.textContent=fmt(Math.round((pos-12)/(r.width-24)*TOTAL));
+}
+tl.addEventListener('mousemove',e=>setAt(e.clientX));
+tl.addEventListener('touchmove',e=>setAt(e.touches[0].clientX),{passive:true});
+// Timecode chạy theo lúc playhead tự quét
+(function tick(){
+  if(ph.style.animation==='none')return;
+  const r=tl.getBoundingClientRect(),x=ph.getBoundingClientRect().left-r.left;
+  tc.textContent=fmt(Math.max(0,Math.round((x-12)/(r.width-24)*TOTAL)));
+  requestAnimationFrame(tick);
+})();
+
+// Lọc dự án
+const cards=[...document.querySelectorAll('.card')];
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  cards.forEach(c=>c.hidden=b.dataset.f!=='all'&&c.dataset.cat!==b.dataset.f);
+}));
+
+// Mở video
+const dlg=document.getElementById('dlg'),stage=document.getElementById('stage');
+cards.forEach(c=>c.addEventListener('click',()=>{
+  const id=c.dataset.yt;
+  stage.innerHTML=id
+    ?'<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1" allow="autoplay; fullscreen" allowfullscreen title="Video"></iframe>'
+    :'<div class="empty">Chưa gắn video. Mở index.html và điền ID YouTube vào data-yt của dự án này.</div>';
+  dlg.showModal();
+}));
+dlg.addEventListener('close',()=>stage.innerHTML='');
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script>
 </body>
 </html>
